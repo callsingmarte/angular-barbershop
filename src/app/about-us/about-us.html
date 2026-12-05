@@ -20,5 +20,11 @@
     </article>
   </div>
 </section>
-<app-barber/>
+  @for(barber of barbers; track barber.id){
+    @if(barber.id % 2 == 0){
+      <app-barber [barber]="barber" [aligment]="'left'" [picAligment]="'right'"/>
+    }@else{
+      <app-barber [barber]="barber" [aligment]="'right'" [picAligment]="'left'" />
+    }
+  }
 <app-footer/>

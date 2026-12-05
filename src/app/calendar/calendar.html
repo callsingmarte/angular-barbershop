@@ -43,39 +43,13 @@
       </thead>
       <tbody class="calendar-days" #calendarDays>
         @for(day of days; track day){
-          @if(
-            moment(moment(`${day}-${now.month()+1}-${now.year()}`, "D-M-YYYY")).isBefore(moment().subtract(1, 'days'))
-            || moment(`${day}-${now.month()+1}-${now.year()}`, "D-M-YYYY").isoWeekday() == 7
-            ){
-                <tr [class]="getDayClassName(day, dateStatus.DISABLED)">
-                  <td>
-                    <button disabled>
-                      <span>{{day}}</span>
-                    </button>
-                  </td>
-                </tr>
-          }@else if (busyDayHours.find((busyDayHour) =>
-         (busyDayHour.day == day
-          && busyDayHour.month.toString() === selectedMonth
-          && busyDayHour.year.toString() === SelectedYear
-         )
-         )?.isDayfilled == true) {
-            <tr [class]="getDayClassName(day, dateStatus.UNAVALIBLE)">
-              <td>
-                <button disabled>
-                  <span>{{day}}</span>
-                </button>
-              </td>
-            </tr>
-         }@else{
-            <tr>
-              <td>
-                <button (click)="dateSelected($event, day)">
-                  <span>{{day}}</span>
-                </button>
-              </td>
-            </tr>
-          }
+          <tr [class]="getDayClassName(day)">
+            <td>
+              <button (click)="dateSelected($event, day)" [disabled]="disableDate(day)">
+                <span>{{day}}</span>
+              </button>
+            </td>
+          </tr>
         }
       </tbody>
       <tfoot>

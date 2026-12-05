@@ -1,7 +1,7 @@
 import { afterNextRender, Component, ElementRef, Input, viewChild, OnInit, signal, input } from '@angular/core';
 
 export interface Image {
-  src : string;
+  path : string;
   alt : string;
 }
 

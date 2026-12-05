@@ -70,6 +70,7 @@ export class BookingStep3Component implements OnInit {
     required(schemaPath.name, {message: $localize`Name is required`})
     required(schemaPath.phone, {message: $localize`Phone is required`})
     required(schemaPath.acceptConditions, {message: $localize`Acceptance of the conditions is required`})
+    required(schemaPath.email, {message: $localize`Email is required`})
     email(schemaPath.email, {message: $localize`Enter a valid email address`})
     pattern(schemaPath.phone, /^\+34-\d{3}-\d{3}-\d{3}$/,
     {

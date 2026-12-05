@@ -7,7 +7,7 @@
       <div>
       <div class="services-section">
         <h3>02/ Choose a service</h3>
-        <app-barbershop-services-component (selectedBarbershopService)="selectedBarbershopService = $event" />
+        <app-barbershop-services-component [selectedService]="selectedBarbershopService" (selectedBarbershopService)="selectedBarbershopService = $event" />
       </div>
     </div>
   </div>

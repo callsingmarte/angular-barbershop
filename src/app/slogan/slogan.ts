@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import CircleType from 'circletype';
 @Component({
   imports: [],
   standalone: true,
@@ -10,5 +10,19 @@ import { Component, Input } from '@angular/core';
 
 export class Slogan {
  @Input() width : number = 325;
+ moto :string = $localize`Cut · Beard · Style`
+  @ViewChild('simple_arc') simpleArc!: ElementRef<HTMLDivElement>;
+
+  ngAfterViewInit(): void {
+    const el = this.simpleArc.nativeElement;
+    const circleType = new CircleType(el);
+    circleType.radius(300);
+    circleType.refresh();
+  }
+  
+
 
 }
+
+
+

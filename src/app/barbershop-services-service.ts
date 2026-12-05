@@ -8,93 +8,81 @@ export class BarbershopServicesService implements Barbershopservicesinterface {
   getBarbershopListOfServices() : BarberShopService[] {
     return [
       {
+        id: 1,
         img: {
-          src: '/images/Haircut-service.png',
+          path: '/images/Haircut-service.png',
           alt: 'haircut service'
         },
-        title: 'Gentleman haircut',
+        types: [services.HAIRCUT, services.MAN],
+        name: 'Gentleman haircut',
         description: 'Classic and modern styles tailored for men.',
-        service: {
-          type: [services.HAIRCUT, services.MAN],
-          name: 'Gentleman haircut',
-          duration: '30min',
-          price: '11',
-        },
+        time: 30,
+        price: 11,
         gender: Gender.MALE
       },
       {
+        id: 2,
         img: {
-          src: '/images/Shave-service.png',
+          path: '/images/Shave-service.png',
           alt: 'shaving service'
         },
-        title: 'Shave',
         description: 'This service requires a high level of skill and experience from the barber to ensure safety and a comfortable experience for the client.',
-        service: {
-          type: [services.MACHINECUT, services.RAZOR, services.MAN],
-          name: 'shave',
-          duration: '30min',
-          price: '10'
-        },
+        types: [services.MACHINECUT, services.RAZOR, services.MAN],
+        name: 'shave',
+        time: 30,
+        price: 10,
         gender: Gender.MALE
       },
       {
+        id: 3,
         img: {
-          src: '/images/razorCut-service.png',
+          path: '/images/razorCut-service.png',
           alt: 'razor cut service'
         },
-        title: 'Razor cut',
         description: ': A traditional, close shave using a straight razor for a smooth finish.',
-        service: {
-          type: [services.RAZOR, services.MAN],
-          name: 'Razor cut',
-          duration: '30min',
-          price: '15'
-        },
+        types: [services.RAZOR, services.MAN],
+        name: 'Razor cut',
+        time: 30,
+        price: 15,
         gender: Gender.MALE
       },
       {
+        id: 4,
         img: {
-          src: '/images/kidHaircut-service.png',
+          path: '/images/kidHaircut-service.png',
           alt: 'kid haircut service'
         },
-        title: 'Kid haircut',
         description: 'Grooming services designed for younger clients.',
-        service: {
-          type: [services.HAIRCUT, services.MAN],
-          name: 'Kid haircut',
-          duration: '30min',
-          price: '10'
-        },
+        types: [services.HAIRCUT, services.MAN],
+        name: 'Kid haircut',
+        time: 30,
+        price: 10,
         gender: Gender.MALE
       },
       {
+        id: 5,
         img: {
-          src: '/images/femaleHaircut-service.png',
+          path: '/images/femaleHaircut-service.png',
           alt: 'female haircut service'
         },
-        title: 'Female Haircut',
         description: 'Styling and cutting options for women.',
-        service: {
-          type: [services.HAIRCUT, services.WOMAN],
-          name: 'Female haircut',
-          duration: '30 min',
-          price: '10'
-        },
+        types: [services.HAIRCUT, services.WOMAN],
+        name: 'Female haircut',
+        time: 30,
+        price: 10,
         gender: Gender.FEMALE
       },
       {
+        id: 6,
         img: {
-          src: '/images/femaleHaircut-service.png',
+          path: '/images/femaleHaircut-service.png',
           alt: 'female haircut service'
         },
-        title: 'Female Haircut',
         description: 'Styling and cutting options for women.',
-        service: {
-          type: [services.HAIRCUT, services.WOMAN],
-          name: 'Female haircut',
-          duration: '30 min',
-          price: '10'
-        },
+        types: [services.HAIRCUT, services.WOMAN],
+        name: 'Female haircut',
+        time: 30,
+        price: 10,
         gender: Gender.FEMALE
       }
     ]

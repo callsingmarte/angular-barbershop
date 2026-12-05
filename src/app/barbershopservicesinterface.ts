@@ -1,23 +1,27 @@
-import { services } from "./barber/barber"
 import { Image } from "./image-gallery/image-gallery"
 
 export enum Gender{
-  MALE,
-  FEMALE
+  MALE = 'MALE',
+  FEMALE = 'FEMALE'
 }
 
-export interface Service{
-  type: services[]
-  name: string
-  duration: string
-  price: string
+export enum services {
+  HAIRCUT,
+  RAZOR,
+  DEFINITION,
+  MACHINECUT,
+  MAN,
+  WOMAN
 }
 
 export interface BarberShopService{
+  id: number
   img : Image
-  title: string
+  types: services[]
+  name: string
   description: string
-  service: Service
+  time: number
+  price: number
   gender: Gender
 }
 

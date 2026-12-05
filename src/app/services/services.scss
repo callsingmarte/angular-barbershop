@@ -17,6 +17,7 @@ section{
   object-fit: fill;
 
   .hero{
+    padding: 15px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -114,8 +115,18 @@ section{
   .grid{
       display: grid;
       grid-template-columns: auto auto;
-      gap: 50px;
+      gap: 20px;
     }
+
+  .hero{
+    justify-content: center;
+    align-items: center;
+  }
+
+  .services-full-container{
+    width: 60vw;
+  }
+
   .services-container{
     display: flex;
     flex-direction: row;
@@ -125,13 +136,22 @@ section{
   }
 
   button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: justify;
+    height: 80dvh;
+    width: 22vw;
+    align-items: center;
       img{
-        width: 450px;
-        height: 350px;
+        width: 20vw;
+        height: 30vh;
         object-fit: cover;
       }
       p{
-        width: 450px;
+        width: 20vw;
+        height: 10vh;
       }
 
       span{

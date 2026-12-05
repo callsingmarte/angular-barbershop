@@ -8,21 +8,21 @@
         @if(gender == Gender.MALE){
         <article id="gentleman-services">
           <h2 i18n>
-            Gentleman
+            Man
           </h2>
           <div class="grid">
-          @for(service of BabershopServices; track service){
+          @for(service of barbershopServices(); track service.id){
             @if(service.gender == Gender.MALE){
-            <button routerLink="/appointment">
+            <button (click)="goToAppointment(service)">
               <div class="img">
-                <img [src]="service.img.src" [alt]="service.img.alt"/>
+                <img [src]="service.img.path" [alt]="service.img.alt"/>
               </div>
-              <h3>{{ service.title }}</h3>
+              <h3>{{ service.name }}</h3>
               <p>{{service.description}}</p>
               <div class="description-details">
-                  <span class="text-align-left">{{ service.service.name }}</span>
-                  <span class="text-align-mid" >{{ service.service.duration }}</span>
-                  <span class="text-align-right">{{ service.service.price }}€</span>
+                  <span class="text-align-left">{{ service.name }}</span>
+                  <span class="text-align-mid" >{{ service.time }}min</span>
+                  <span class="text-align-right">{{ service.price }}€</span>
               </div>
             </button>
             }
@@ -35,18 +35,18 @@
             Woman
           </h2>
           <div class="grid">
-          @for(service of BabershopServices; track service){
+          @for(service of barbershopServices(); track service.id){
             @if(service.gender == Gender.FEMALE){
-            <button routerLink="/appointment">
+            <button (click)="goToAppointment(service)">
               <div class="img">
-                <img [src]="service.img.src" [alt]="service.img.alt"/>
+                <img [src]="service.img.path" [alt]="service.img.alt"/>
               </div>
-              <h3>{{ service.title }}</h3>
+              <h3>{{ service.name }}</h3>
               <p>{{service.description}}</p>
               <div class="description-details">
-                  <span>{{ service.service.name }}</span>
-                  <span>{{ service.service.duration }}</span>
-                  <span>{{ service.service.price }}€</span>
+                  <span>{{ service.name }}</span>
+                  <span>{{ service.time }}min</span>
+                  <span>{{ service.price }}€</span>
               </div>
             </button>
             }

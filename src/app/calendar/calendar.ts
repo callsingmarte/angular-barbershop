@@ -28,7 +28,8 @@ export enum sides{
 export enum dateStatus{
   UNAVALIBLE,
   DISABLED,
-  AVALIBLE
+  AVALIBLE,
+  NOW
 }
 
 @Component({
@@ -105,8 +106,8 @@ export class Calendar implements OnInit{
       day: 27,
       month: "November",
       year: 2026,
-      times: ["12:39"],
-      isDayfilled: false
+      times: ["08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"],
+      isDayfilled: true
     },
     {
       day: 28,
@@ -127,6 +128,7 @@ export class Calendar implements OnInit{
     console.log(this.selectedMonth);
 
     this.loadDays()
+    this.loadWeekdays(this.now)
   }
 
   prevElement : HTMLElement | null = null;
@@ -175,14 +177,9 @@ export class Calendar implements OnInit{
     }
 
     this.SelectedYear = momentSelected.format("YYYY")
-    this.selectedMonth = momentSelected.format("MMMM")
-    this.daysInMonth = momentSelected.daysInMonth();
-    const startDay = momentSelected.weekday()
-
-    this.weekdays = moment.weekdays();
-    this.weekdays = moment.weekdays().slice(startDay + 1).concat(this.weekdays.slice(0, startDay + 1));
 
     this.loadDays();
+    this.loadWeekdays(momentSelected);
   }
 
   changeMonth(sides: sides): void{
@@ -195,15 +192,11 @@ export class Calendar implements OnInit{
     else if(sides == this.sides.PREV){
       momentSelected = this.now.subtract(1, 'M')
     }
-
+    
     this.selectedMonth = momentSelected.format("MMMM")
     this.daysInMonth = momentSelected.daysInMonth();
 
-    const startDay = momentSelected.weekday()
-
-    this.weekdays = moment.weekdays();
-    this.weekdays = moment.weekdays().slice(startDay + 1).concat(this.weekdays.slice(0, startDay + 1));
-
+    this.loadWeekdays(momentSelected);
   }
 
   loadDays() : void{
@@ -212,6 +205,25 @@ export class Calendar implements OnInit{
       this.days.push(day+1);
     }
   }
+
+ loadWeekdays(momentSelected : Moment): void {
+  const startDayIndex = momentSelected.date(1).day();
+  const weekdays = [
+    "Sunday", "Monday", "Tuesday", "Wednesday", 
+    "Thursday", "Friday", "Saturday"
+  ];
+
+  this.weekdays = weekdays.sort((a, b) => {
+    const indexA = weekdays.indexOf(a);
+    const indexB = weekdays.indexOf(b);
+    
+    // Calcular distancia circular desde startDayIndex
+    const distanceA = (indexA - startDayIndex + 7) % 7;
+    const distanceB = (indexB - startDayIndex + 7) % 7;
+    
+    return distanceA - distanceB;
+  });
+}
 
   moveToCurrentDate(){
     this.now = moment();
@@ -226,9 +238,37 @@ export class Calendar implements OnInit{
     }
   }
 
-  getDayClassName(day : number, type : dateStatus ){
+  disableDate(day : number){
+    let type : dateStatus = dateStatus.AVALIBLE
+    if((moment(moment(`${day}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY")).isBefore(moment().subtract(1, 'days'))
+       || moment(`${day}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY").isoWeekday() == 7)){
+        type = dateStatus.DISABLED
+      }else if (this.busyDayHours.find((busyDayHour) =>
+      (busyDayHour.day == day
+      && busyDayHour.month.toString() === this.selectedMonth
+      && busyDayHour.year.toString() === this.SelectedYear
+      ))?.isDayfilled == true){
+        type = dateStatus.UNAVALIBLE
+      }
 
+      return type === dateStatus.AVALIBLE ? false : true
+  }
+
+  getDayClassName(day : number){
+
+    let type : dateStatus = dateStatus.AVALIBLE;
     let className = "";
+
+    if((moment(moment(`${day}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY")).isBefore(moment().subtract(1, 'days'))
+       || moment(`${day}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY").isoWeekday() == 7)){
+        type = dateStatus.DISABLED
+      }else if (this.busyDayHours.find((busyDayHour) =>
+      (busyDayHour.day == day
+      && busyDayHour.month.toString() === this.selectedMonth
+      && busyDayHour.year.toString() === this.SelectedYear
+      ))?.isDayfilled == true){
+        type = dateStatus.UNAVALIBLE
+      }
 
     switch(type){
       case dateStatus.UNAVALIBLE:
@@ -236,7 +276,14 @@ export class Calendar implements OnInit{
       break;
       case dateStatus.DISABLED:
         className = (moment(moment(`${day.toString()}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY")).isSame(moment(), "day")) ? "current-day disabled" : "disabled"
-      break;
+      break;       
+    }
+
+    console.log("current Day:", this.now.format("D-M-yyyy"));
+    console.log("day to compare:", moment(`${day.toString()}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY").format("D-M-yyyy"));
+
+    if(moment().format("D-M-yyyy") === (moment(`${day.toString()}-${this.now.month()+1}-${this.now.year()}`, "D-M-YYYY").format("D-M-yyyy"))){
+      className += " current-day"
     }
 
     return className;

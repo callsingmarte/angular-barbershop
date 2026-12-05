@@ -8,6 +8,7 @@
     <div class="barber-service-icon">
       @switch (element) {
       @case (services.HAIRCUT) {
+      <h2>HAIRCUT</h2>
       <svg class="scissors" [style.width--svg-scissorsW.px]="scissorsW" [style.height--svg-scissorsH.px]="scissorsH"
         viewBox="0 0 64 103" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <use xlink:href="#stroke0_10_77" fill="#E2CC9D" />
@@ -62,6 +63,7 @@
       </svg>
       }
       @case (services.DEFINITION) {
+      <h2>DEFINITION</h2>
       <svg class="comb" [style.width--svg-combW.px]="combW" [style.height--svg-combH.px]="combH" viewBox="0 0 169 162"
         fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -79,6 +81,7 @@
       </svg>
       }
       @case (services.RAZOR) {
+      <h2>RAZOR</h2>
       <svg class="razor" [style.width--svg-razorW.px]="razorW" [style.height--svg-razorH.px]="razorH"
         viewBox="0 0 72 81" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -96,6 +99,7 @@
       </svg>
       }
       @case (services.MACHINECUT) {
+      <h2>Hair clippers</h2>
       <svg class="machine" [style.width--svg-machineW.px]="machineW" [style.height--svg-machineH.px]="machineH"
         viewBox="0 0 253 162" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -145,6 +149,7 @@
       </svg>
       }
       @case(services.MAN){
+      <h2>MAN</h2>
       <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
         [style.width--svg-manW.px]="manW" [style.height--svg-manH.px]="manH" viewBox="0 0 100 100"
         enable-background="new 0 0 100 100" xml:space="preserve">
@@ -162,6 +167,8 @@
       </svg>
       }
       @case(services.WOMAN){
+      <h2>WOMAN</h2>
+
       <?xml version="1.0" encoding="utf-8"?>
       <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
       <svg fill="#FFF" width="800px" height="800px" viewBox="-10.5 0 32 32" version="1.1"

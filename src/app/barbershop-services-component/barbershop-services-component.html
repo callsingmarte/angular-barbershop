@@ -8,21 +8,23 @@
       Man
     </h2>
     <div class="grid">
-    @for(service of BabershopServices; track service){
+    @for(service of barbershopServices(); track service){
       @if(service.gender == Gender.MALE){
-      <button (click)="selectService($event, service)">
+      <button (click)="selectService($event, service)"
+      [class.selected]="selectedServiceId() === service.id"      
+      >
         <div class="img">
-          <img [src]="service.img.src" [alt]="service.img.alt"/>
+          <img [src]="service.img.path" [alt]="service.img.alt"/>
         </div>
-        <h3>{{ service.title }}</h3>
+        <h3>{{ service.name }}</h3>
         <p>{{service.description}}</p>
         <div class="description-details">
             <div class="row">
-              <input type="radio"  name="service" [value]="service.service.name"/>
-              <label for="service.service.name">{{ service.service.name }}</label>
+              <input type="radio"  name="service" [value]="service.id"  [checked]="selectedServiceId() === service.id"/>
+              <label [for]="service.id">{{ service.name }}</label>
             </div>
-            <span>{{ service.service.duration }}</span>
-            <span>{{ service.service.price }}€</span>
+            <span>{{ service.time }}</span>
+            <span>{{ service.price }}€</span>
         </div>
       </button>
       }
@@ -35,21 +37,23 @@
       Woman
     </h2>
     <div class="grid">
-    @for(service of BabershopServices; track service){
+    @for(service of barbershopServices(); track service){
       @if(service.gender == Gender.FEMALE){
-      <button (click)="selectService($event, service)">
+      <button (click)="selectService($event, service)"
+       [class.selected]="selectedServiceId() === service.id" 
+       >
         <div class="img">
-          <img [src]="service.img.src" [alt]="service.img.alt"/>
+          <img [src]="service.img.path" [alt]="service.img.alt"/>
         </div>
-        <h3>{{ service.title }}</h3>
+        <h3>{{ service.name }}</h3>
         <p>{{service.description}}</p>
         <div class="description-details">
             <div class="row">
-              <input type="radio"  name="service" [value]="service.service.name"/>
-              <label for="service.service.name">{{ service.service.name }}</label>
+              <input type="radio"  name="service" [value]="service.id" [checked]="selectedServiceId() === service.id"/>
+              <label [for]="service.id">{{ service.name }}</label>
             </div>
-            <span>{{ service.service.duration }}</span>
-            <span>{{ service.service.price }}€</span>
+            <span>{{ service.time }}</span>
+            <span>{{ service.price }}€</span>
         </div>
       </button>
       }

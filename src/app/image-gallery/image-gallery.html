@@ -8,9 +8,9 @@
         </svg>
     </button>
   <ol #gallery class="image-gallery" role="list">
-    @for(image of images; track image.src){
+    @for(image of images; track image.path){
       <li class="carouselimg">
-        <img  [class.active]="$index === currentIndex" [id]="'img-' + $index" [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async">
+        <img  [class.active]="$index === currentIndex" [id]="'img-' + $index" [src]="image.path" [alt]="image.alt" loading="lazy" decoding="async">
       </li>
     }
   </ol>

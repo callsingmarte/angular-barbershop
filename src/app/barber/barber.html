@@ -1,17 +1,20 @@
 <section>
   <div class="hero">
-    <img class="barber-img" [src]="barberProfile.barberProfilePic.src" [alt]="barberProfile.barberProfilePic.alt">
-    <article>
-      <app-barber-frame [image]="barberProfile.barberProfilePic" [name]="barberProfile.barberName" />
+    <img [class]="'barber-img-' + picAligment" class="barber-img" [src]="barber.profilepic.path" [alt]="barber.profilepic.alt">
+    <article [style.--alignment]="aligment">
+     <!-- <app-barber-frame [image]="barber.profilepic" [name]="barber.name" />-->
       <div class="col barber-description-container">
+        <h2>{{barber.name}}</h2>
         <div class="barber-description">
           <p>
-            {{barberProfile.barberDescription}}
+            {{barber.description}}
           </p>
         </div>
-        <app-barber-services [barberServices]="barberProfile.barberServices" />
+        <!--        <app-barber-services [barberServices]="barber.barberServices" /> -->
       </div>
     </article>
-    <app-image-gallery [images]="barberProfile.barberGallery" />
+    @if(barber.gallery.length > 0 ){
+    <app-image-gallery [images]="barber.gallery" />
+    }
   </div>
 </section>

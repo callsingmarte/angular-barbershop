@@ -1,7 +1,7 @@
 <div class="booking-step2-container">
   @for(barber of barbers; track barber){
     <div class="card">
-      <img [src]="barber.img.src" [alt]="barber.img.alt">
+      <img [src]="barber.img.path" [alt]="barber.img.alt">
       <app-barber-services-booking-component [barberServices]="barber.services" />
       <h3>
         {{barber.name}}

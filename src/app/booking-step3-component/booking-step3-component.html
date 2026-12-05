@@ -3,14 +3,14 @@
     <div class="card-header">
       <span>Your appointment</span>
       @if(appointment.hour() > 0 ){
-        <h2>{{ appointment.format("dddd,D,MMMM, HH:mm") }}</h2>
+        <h2>{{ appointment.format("dddd - D - MMMM - HH:mm") }}</h2>
       }@else{
-        <h2>{{ appointment.format("dddd,D,MMMM") }}</h2>
+        <h2>{{ appointment.format("dddd - D - MMMM") }}</h2>
       }
       <span>{{ appointment.year() }}</span>
     </div>
     <div class="card-img">
-      <img [src]="barber.img.src" [alt]="barber.img.alt" />
+      <img [src]="barber.img.path" [alt]="barber.img.alt" />
     </div>
     <div class="card-body">
       <h3>{{ barber.name }}</h3>
@@ -31,21 +31,36 @@
             <label for="name">Name *</label>
           </div>
           @if ( (userForm.name().touched() || submit) && userForm.name().invalid()) {
-            <p class="error">Name is invalid</p>
+              @if(userForm.name().required() && !userForm.name().value()){
+                <p class="error">Name is required</p>
+              }
+              @if(userForm.name().value()){
+                <p class="error">Name must contain only letters</p>
+              }
            }
           <div class="form-data-row">
             <input type="email" [formField]="userForm.email" [class]="getFieldClass('email')">
             <label for="email">Email</label>
           </div>
           @if ((userForm.email().touched() || submit) && userForm.email().invalid()) {
-            <p class="error">Email is invalid</p>
+              @if(userForm.email().required() && !userForm.email().value()){
+                <p class="error">Email is required</p>
+              }
+              @if(userForm.email().value()){
+                <p class="error">Email is invalid</p>
+              }
             }
           <div class="form-data-row">
             <input type="tel" [formField]="userForm.phone" [class]="getFieldClass('phone')" >
             <label for="phone">Phone *</label>
           </div>
             @if ((userForm.phone().touched() || submit) && userForm.phone().invalid()) {
-              <p class="error">Phone is invalid</p>
+              @if(userForm.phone().required() && !userForm.phone().value()){
+                <p class="error">Phone is required</p>
+              }
+              @if(userForm.phone().value()){
+                <p class="error">Phone has to follow this pattern +34-XXX-XXX-XXX</p>
+              }
             }
         </div>
         <div class="form-data-col">

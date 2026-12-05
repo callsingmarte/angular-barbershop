@@ -30,7 +30,7 @@ export class BookingStep2Component {
     this.selectedBarbershopService = JSON.parse(this.route.snapshot.queryParams['service'])
     console.log(this.route.snapshot.queryParams['selectedBarbershopService'])
 
-    this.barbers = this.barbers.filter(element => this.selectedBarbershopService.service.type.every(
+    this.barbers = this.barbers.filter(element => this.selectedBarbershopService.types.every(
       selectedService => element.services.includes(selectedService)
     ));
   }
@@ -50,7 +50,7 @@ export class BookingStep2Component {
   barbers : BarbershopBarber[] = [
     {
       img: {
-        src: "/images/Barber-posing-nobg.png",
+        path: "/images/Barber-posing-nobg.png",
         alt: "Tomas",
       },
       services: [services.HAIRCUT, services.RAZOR, services.MAN],
@@ -58,7 +58,7 @@ export class BookingStep2Component {
     },
     {
       img: {
-        src: "/images/Barber-posing-nobg.png",
+        path: "/images/Barber-posing-nobg.png",
         alt: "Alicia",
       },
       services: [services.HAIRCUT, services.RAZOR, services.WOMAN],
@@ -66,7 +66,7 @@ export class BookingStep2Component {
     },
     {
       img: {
-        src: "/images/Barber-posing-nobg.png",
+        path: "/images/Barber-posing-nobg.png",
         alt: "Pepe",
       },
       services: [services.MACHINECUT, services.HAIRCUT, services.RAZOR, services.MAN],
@@ -74,7 +74,7 @@ export class BookingStep2Component {
     },
     {
       img: {
-        src: "/images/Barber-posing-nobg.png",
+        path: "/images/Barber-posing-nobg.png",
         alt: "Francisco",
       },
       services: [services.MACHINECUT, services.HAIRCUT, services.RAZOR, services.MAN, services.DEFINITION],

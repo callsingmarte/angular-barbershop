@@ -1,4 +1,9 @@
 @use '../../styles/variables' as *;
+
+:host{
+  --alignment: right
+}
+
 section{
   display: flex;
   flex-direction: column;
@@ -7,29 +12,25 @@ section{
   width: 100%;
   position: relative;
 
-  .barber-img{
-    position: absolute;
-    right: 0px;
-    mask-image: linear-gradient(to top, transparent 5%, $background-color 100%);
-  }
-
   .hero{
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 100%;
     background-color: rgba($color: #000000, $alpha: 0.5);
-
     article{
       display: flex;
       margin-top: 50px;
       margin-bottom: 50px;
+      position: relative;
+      width: 100%;
     }
     .barber-description-container{
       display: flex;
       flex-direction: column;
       padding: 15px;
-      margin-left: 25px;
+      position: relative;
+      right: 0px;
 
       .barber-description{
         top: 25px;
@@ -58,6 +59,9 @@ section{
         }
 
       }
+      img{
+        mask-image: linear-gradient(to top, transparent 5%, $background-color 100%);
+      }
 
       article{
         flex-direction: column;
@@ -77,18 +81,18 @@ section{
 @media only screen and (min-width: 992px){
 
   section, .hero{
+       min-height: 120vh;
       height: 100%;
   }
 
   article{
       flex-direction: row;
-      justify-content: left;
+      justify-content: var(--alignment);
       align-items: center;
   }
 
   .barber-description-container{
       position: absolute;
-      left: 30%;
       align-items: flex-start;
       justify-content: center;
         .barber-description{
@@ -96,7 +100,18 @@ section{
           p{
             font-size: 25px;
           }
-        }
+        }        
   }
+    .barber-img-left{
+    position: absolute;
+    mask-image: linear-gradient(to top, transparent 5%, $background-color 100%);
+    left: 0;
+  }
+  .barber-img-right{
+    position: absolute;
+    mask-image: linear-gradient(to top, transparent 5%, $background-color 100%);
+    right: 0;
+  }
+
 
 }
