@@ -6,10 +6,11 @@ import { BarberShopService, Gender } from '../barbershopservicesinterface';
 import { ApiService } from '../api-service';
 import { firstValueFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { BarberServicesBookingComponent } from '../barber-services-booking-component/barber-services-booking-component';
 
 
 @Component({
-  imports: [Menu, Footer],
+  imports: [Menu, Footer, BarberServicesBookingComponent],
   selector: 'app-services',
   styleUrl: './services.scss',
   templateUrl: './services.html',

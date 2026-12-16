@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, effect, Input, OnInit, SimpleChanges } from '@angular/core';
 import { BarberIcon } from '../barber-icon/barber-icon';
 import { services } from '../barber/barber';
 
@@ -9,9 +9,10 @@ import { services } from '../barber/barber';
   styleUrl: './barber-services.scss',
   templateUrl: './barber-services.html',
 })
-export class BarberServices {
-  readonly Services = services;
-  @Input() barberServices :services[] = [services.HAIRCUT, services.MACHINECUT]
+export class BarberServices{
+  readonly servicesTypes = services;
+  @Input() barberServices! :services[]
+  
   scissorsW = 64
   scissorsH = 103
   razorW = 72

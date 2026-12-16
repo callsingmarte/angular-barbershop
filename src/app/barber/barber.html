@@ -10,7 +10,15 @@
             {{barber.description}}
           </p>
         </div>
-        <!--        <app-barber-services [barberServices]="barber.barberServices" /> -->
+        <!--
+       <app-barber-services [barberServices]="barber.serviceTypes" />
+        -->
+      <h3>Services</h3>
+      <div class="services">
+      @for(service of barber.services; track service.id){
+          <p>{{service.name}}</p>
+      }
+      </div>
       </div>
     </article>
     @if(barber.gallery.length > 0 ){

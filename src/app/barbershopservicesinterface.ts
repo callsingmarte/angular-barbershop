@@ -6,12 +6,12 @@ export enum Gender{
 }
 
 export enum services {
-  HAIRCUT,
-  RAZOR,
-  DEFINITION,
-  MACHINECUT,
-  MAN,
-  WOMAN
+  HAIRCUT = "HAIRCUT",
+  RAZOR = "RAZOR",
+  DEFINITION = "DEFINITION",
+  MACHINECUT = "MACHINECUT",
+  MAN = "MAN",
+  WOMAN = "WOMAN"
 }
 
 export interface BarberShopService{

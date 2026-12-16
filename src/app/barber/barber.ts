@@ -1,15 +1,16 @@
-import { Component, Input, input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { BarberFrame } from '../barber-frame/barber-frame';
 import { BarberServices } from '../barber-services/barber-services';
 import { Image, ImageGallery } from '../image-gallery/image-gallery';
+import { BarberShopService} from '../barbershopservicesinterface';
 
 export enum services {
-  HAIRCUT,
-  RAZOR,
-  DEFINITION,
-  MACHINECUT,
-  MAN,
-  WOMAN
+  HAIRCUT = "HAIRCUT",
+  RAZOR = "RAZOR",
+  DEFINITION = "DEFINITION",
+  MACHINECUT = "MACHINECUT",
+  MAN = "MAN",
+  WOMAN = "WOMAN"
 }
 
 export interface BarbershopBarber{
@@ -17,7 +18,8 @@ export interface BarbershopBarber{
   profilepic: Image,
   name: string,
   description: string,
-  barberServices?: services[]
+  services: BarberShopService[]
+  serviceTypes: services[],
   gallery: Image[]
 }
 

@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, computed, effect, inject, input, OnInit, output, signal } from '@angular/core';
-import { BarbershopServicesService } from '../barbershop-services-service';
+import { AfterViewInit, Component, computed, effect, input,  output, signal } from '@angular/core';
 import { BarberShopService, Gender } from '../barbershopservicesinterface';
 import { firstValueFrom } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';

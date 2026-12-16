@@ -2,10 +2,8 @@ import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import moment, { Moment } from 'moment';
 import { BarberShopService } from '../barbershopservicesinterface';
-import { Image } from '../image-gallery/image-gallery';
 import { email, form, FormField, pattern, required } from '@angular/forms/signals';
-import { isEmpty } from 'rxjs';
-import { services } from '../barber/barber';
+import { BarbershopBarber } from '../barber/barber';
 
 interface openBarbershopHours {
   [key: string]: {
@@ -24,12 +22,6 @@ interface UserModel {
   }
 
 type FormFieldKey = Extract<keyof UserModel, string>;
-
-interface BarbershopBarber {
-  img : Image,
-  name : string,
-  services: services[]
-}
 
 interface times {
   [key: string]: {

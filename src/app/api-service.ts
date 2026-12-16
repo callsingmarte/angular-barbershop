@@ -5,6 +5,13 @@ import { Observable } from 'rxjs';
 import { APP_CONFIG } from './config.token';
 import { BarberShopService } from './barbershopservicesinterface';
 
+
+export interface BarberServicesBarbershop {
+    id: number;
+    services: BarberShopService;
+    barber: BarbershopBarber;
+}
+
 @Injectable({
     providedIn: 'root'
 })
@@ -19,6 +26,10 @@ export class ApiService {
 
     getAllServices(): Observable<BarberShopService[]> {
         return this.http.get<BarberShopService[]>(`${this.config.apiUrl}/services`)
+    }
+
+    getBarbersByService(serviceId : number): Observable<BarberServicesBarbershop[]> {
+        return this.http.get<BarberServicesBarbershop[]>(`${this.config.apiUrl}/booking-step-2/${serviceId}`)
     }
 
 }

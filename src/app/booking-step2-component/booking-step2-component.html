@@ -1,13 +1,12 @@
 <div class="booking-step2-container">
-  @for(barber of barbers; track barber){
+  @for(barberService of barbersServices(); track barberService.id){
     <div class="card">
-      <img [src]="barber.img.path" [alt]="barber.img.alt">
-      <app-barber-services-booking-component [barberServices]="barber.services" />
+      <img [src]="barberService.barber.profilepic.path" [alt]="barberService.barber.profilepic.alt">
       <h3>
-        {{barber.name}}
+        {{barberService.barber.name}}
       </h3>
-        <button (click)="goToStep3(barber)">
-          <span>Choose {{barber.name}}</span>
+        <button (click)="goToStep3(barberService.barber)">
+          <span>Choose {{barberService.barber.name}}</span>
         </button>
       </div>
   }
